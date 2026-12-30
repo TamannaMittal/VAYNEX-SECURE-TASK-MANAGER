@@ -43,3 +43,73 @@ VAYNEX-SECURE-TASK-MANAGER/
 ├── .env.example
 ├── .gitignore
 └── README.md
+## Live Demo
+
+**Live Application:** https://vaynex-secure-task-manager.onrender.com
+
+**GitHub Repository:** https://github.com/TamannaMittal/VAYNEX-SECURE-TASK-MANAGER
+
+## Installation and Setup
+
+### Prerequisites
+
+- Node.js
+- npm
+- PostgreSQL database
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/TamannaMittal/VAYNEX-SECURE-TASK-MANAGER.git
+cd VAYNEX-SECURE-TASK-MANAGER
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Configure environment variables
+
+Create a `.env` file in the project root directory.
+
+Add the following variables:
+
+```env
+DATABASE_URL=your_postgresql_connection_string
+SESSION_SECRET=your_secure_session_secret
+NODE_ENV=development
+```
+
+Replace the placeholder values with your own credentials.
+
+### 4. Start the application
+
+```bash
+npm start
+```
+
+Open your browser at:
+
+```text
+http://localhost:3000
+```
+
+## Security
+
+- Passwords are hashed using bcrypt.
+- Authentication is managed through server-side sessions.
+- Protected routes require authentication.
+- Each user can access only their own tasks.
+- Sensitive environment variables are excluded from version control.
+
+## Deployment
+
+The application is deployed on Render with a PostgreSQL database hosted on Neon.
+
+**Live URL:** https://vaynex-secure-task-manager.onrender.com
+
+---
+
+**Developed as part of the UpStartInterns Full Stack Development Internship.**
