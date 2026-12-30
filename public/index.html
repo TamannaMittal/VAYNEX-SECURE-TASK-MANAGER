@@ -1,0 +1,392 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <title>VAYNEX | Secure Task Manager</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <div class="app-shell">
+
+    <!-- HEADER -->
+    <header class="topbar">
+      <a class="brand" href="/">
+        <span class="brand-mark">V</span>
+        <span>VAYNEX</span>
+      </a>
+
+      <span class="topbar-label">PERSONAL WORKSPACE</span>
+    </header>
+
+    <main>
+
+      <!-- AUTHENTICATION -->
+      <section id="auth-section" class="auth-layout">
+
+        <div class="auth-intro">
+          <span class="eyebrow">YOUR WORKSPACE, YOUR RULES</span>
+
+          <h1>
+            Make space for<br>
+            <span>meaningful work.</span>
+          </h1>
+
+          <p>
+            A focused place to organize your tasks, track your progress
+            and keep your work moving.
+          </p>
+
+          <div class="feature-list">
+            <div><span class="feature-icon">✓</span> Private personal workspace</div>
+            <div><span class="feature-icon">✓</span> Secure account authentication</div>
+            <div><span class="feature-icon">✓</span> Your tasks, always organized</div>
+          </div>
+        </div>
+
+        <div class="auth-card">
+
+          <div class="auth-heading">
+            <span class="eyebrow">WELCOME TO VAYNEX</span>
+            <h2 id="auth-title">Welcome back</h2>
+            <p id="auth-subtitle">
+              Sign in to continue to your workspace.
+            </p>
+          </div>
+
+          <!-- REGISTER FORM -->
+          <form id="register-form" class="auth-form hidden">
+
+            <label for="register-name">Full name</label>
+            <input
+              id="register-name"
+              name="name"
+              type="text"
+              maxlength="80"
+              placeholder="Your name"
+              autocomplete="name"
+              required
+            >
+
+            <label for="register-email">Email address</label>
+            <input
+              id="register-email"
+              name="email"
+              type="email"
+              maxlength="255"
+              placeholder="you@example.com"
+              autocomplete="email"
+              required
+            >
+
+            <label for="register-password">Password</label>
+            <input
+              id="register-password"
+              name="password"
+              type="password"
+              minlength="8"
+              maxlength="72"
+              placeholder="At least 8 characters"
+              autocomplete="new-password"
+              required
+            >
+
+            <button class="primary-button" type="submit">
+              Create account <span>→</span>
+            </button>
+
+          </form>
+
+          <!-- LOGIN FORM -->
+          <form id="login-form" class="auth-form">
+
+            <label for="login-email">Email address</label>
+            <input
+              id="login-email"
+              name="email"
+              type="email"
+              maxlength="255"
+              placeholder="you@example.com"
+              autocomplete="email"
+              required
+            >
+
+            <label for="login-password">Password</label>
+            <input
+              id="login-password"
+              name="password"
+              type="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+            >
+
+            <button class="primary-button" type="submit">
+              Sign in <span>→</span>
+            </button>
+
+          </form>
+
+          <p
+            id="auth-message"
+            class="message"
+            role="status"
+            aria-live="polite"
+          ></p>
+
+          <p class="auth-switch">
+            <span id="switch-text">New to VAYNEX?</span>
+            <button
+              id="switch-auth"
+              class="text-button"
+              type="button"
+            >
+              Create an account
+            </button>
+          </p>
+
+        </div>
+      </section>
+
+      <!-- DASHBOARD -->
+      <section id="dashboard-section" class="dashboard hidden">
+
+        <!-- DASHBOARD HEADER -->
+        <div class="dashboard-heading">
+
+          <div>
+            <span class="eyebrow">YOUR PERSONAL SPACE</span>
+
+            <h1>
+              Let's get things <span>done.</span>
+            </h1>
+
+            <p>
+              Welcome back,
+              <strong id="user-name">there</strong>.
+              Here's your overview.
+            </p>
+          </div>
+
+          <button
+            id="logout-button"
+            class="logout-button"
+            type="button"
+          >
+            Log out ↗
+          </button>
+
+        </div>
+
+        <!-- STATISTICS -->
+        <div class="stats-grid">
+
+          <article class="stat-card">
+            <span class="stat-label">TOTAL TASKS</span>
+            <strong id="total-count">0</strong>
+            <span class="stat-note">All your tasks</span>
+          </article>
+
+          <article class="stat-card">
+            <span class="stat-label">COMPLETED</span>
+            <strong id="completed-count">0</strong>
+            <span class="stat-note">Tasks finished</span>
+          </article>
+
+          <article class="stat-card">
+            <span class="stat-label">IN PROGRESS</span>
+            <strong id="pending-count">0</strong>
+            <span class="stat-note">Still on your list</span>
+          </article>
+
+        </div>
+
+        <!-- WORKSPACE -->
+        <div class="workspace-grid">
+
+          <!-- TASK PANEL -->
+          <section class="task-panel">
+
+            <div class="panel-heading">
+
+              <div>
+                <span class="eyebrow">YOUR WORK</span>
+                <h2>My tasks</h2>
+              </div>
+
+              <span id="task-count-label" class="task-count">
+                0 tasks
+              </span>
+
+            </div>
+
+            <!-- TASK FORM -->
+            <form id="task-form" class="task-form">
+
+              <!-- TASK TITLE -->
+              <div class="field-group">
+
+                <label for="task-title">Task title</label>
+
+                <input
+                  id="task-title"
+                  type="text"
+                  maxlength="120"
+                  placeholder="What needs to get done?"
+                  required
+                >
+
+              </div>
+
+              <!-- DESCRIPTION -->
+              <div class="field-group">
+
+                <label for="task-description">
+                  Description <span>(optional)</span>
+                </label>
+
+                <textarea
+                  id="task-description"
+                  rows="3"
+                  maxlength="1000"
+                  placeholder="Add a few details..."
+                ></textarea>
+
+              </div>
+
+              <!-- PRIORITY -->
+              <div class="field-group">
+
+                <label for="task-priority">Task priority</label>
+
+                <select id="task-priority">
+                  <option value="medium" selected>Medium</option>
+                  <option value="high">High</option>
+                  <option value="low">Low</option>
+                </select>
+
+              </div>
+
+              <!-- DUE DATE -->
+              <div class="field-group">
+
+                <label for="task-due-date">
+                  Due date <span>(optional)</span>
+                </label>
+
+                <input
+                  id="task-due-date"
+                  type="date"
+                  name="dueDate"
+                >
+
+              </div>
+
+              <!-- SUBMIT -->
+              <button
+                class="primary-button add-button"
+                type="submit"
+              >
+                Add task <span>＋</span>
+              </button>
+
+            </form>
+
+            <!-- TASK TOOLBAR -->
+            <div class="task-toolbar">
+
+              <h3>Task list</h3>
+
+              <select
+                id="task-filter"
+                aria-label="Filter tasks"
+              >
+                <option value="all">All tasks</option>
+                <option value="pending">In progress</option>
+                <option value="completed">Completed</option>
+              </select>
+
+            </div>
+
+            <!-- TASK LIST -->
+            <div id="task-list" class="task-list"></div>
+
+            <p
+              id="task-message"
+              class="message"
+              role="status"
+              aria-live="polite"
+            ></p>
+
+          </section>
+
+          <!-- SIDE PANEL -->
+          <aside class="side-panel">
+
+            <!-- PROGRESS CARD -->
+            <div class="side-card progress-card">
+
+              <span class="eyebrow">YOUR MOMENTUM</span>
+
+              <h3>Progress overview</h3>
+
+              <div class="progress-ring" id="progress-ring">
+
+                <div>
+                  <strong id="progress-percent">0%</strong>
+                  <span>completed</span>
+                </div>
+
+              </div>
+
+              <p id="progress-caption">
+                Every completed task moves you forward.
+              </p>
+
+            </div>
+
+            <!-- PRIVACY CARD -->
+            <div class="side-card privacy-card">
+
+              <span class="privacy-icon">◇</span>
+
+              <h3>Your work stays yours.</h3>
+
+              <p>
+                Your tasks are linked to your account.
+                Other users cannot access them through the app.
+              </p>
+
+              <span class="privacy-status">
+                <span></span> PRIVATE WORKSPACE
+              </span>
+
+            </div>
+
+          </aside>
+
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <span>© 2026 VAYNEX</span>
+      <span>BUILT FOR FOCUSED WORK</span>
+    </footer>
+
+  </div>
+</body>
+</html>
